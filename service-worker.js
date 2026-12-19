@@ -1,11 +1,11 @@
-const CACHE_NAME = "warraq-shell-v16";
-const RUNTIME_CACHE = "warraq-runtime-v1";
+const CACHE_NAME = "warraq-shell-v17";
+const RUNTIME_CACHE = "warraq-runtime-v2";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=20260918-13",
-  "./styles.css?v=20260918-13",
+  "./app.js?v=20261219-1",
+  "./styles.css?v=20261219-1",
   "./privacy.html",
   "./terms.html"
 ];
@@ -82,6 +82,23 @@ self.addEventListener("fetch", event => {
   }
 
   if (!isSameOrigin) return;
+
+  const isAppAsset = /\/(app\.js|styles\.css|index\.html)$/.test(url.pathname);
+  if (isAppAsset) {
+    // Network-first: a stale cached copy must never pin a broken app.
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(cached => {

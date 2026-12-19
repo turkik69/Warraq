@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#F7F3EC}#boot{position:fixed;inset:0;background:#F7F3EC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9999}#boot .logo{font-family:serif;font-weight:700;font-size:34px;color:#123B33}#boot .ring{width:36px;height:36px;border-radius:50%;border:3px solid rgba(193,138,61,.18);border-top-color:#C18A3D;animation:warraq-spin .9s linear infinite}@keyframes warraq-spin{to{transform:rotate(360deg)}}</style>
 <script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="./styles.css?v=20260918-13">
+<link rel="stylesheet" href="./styles.css?v=20261219-1">
 </head>
 <body>
 <div id="boot"><div class="logo">ورّاق</div><div class="ring"></div><div id="boot-err" style="display:none;max-width:280px;text-align:center;font-family:'Tajawal',sans-serif;font-size:13px;color:#6B6153;line-height:1.8;">
@@ -35,12 +36,30 @@
 <script>
   window.__warraqBootWatchdog = setTimeout(function(){
     var b = document.getElementById("boot");
-    if (b) {
-      var ring = b.querySelector(".ring");
-      var err = document.getElementById("boot-err");
-      if (ring) ring.style.display = "none";
-      if (err) err.style.display = "block";
-    }
+    if (!b) return;
+    var ring = b.querySelector(".ring");
+    var err = document.getElementById("boot-err");
+    if (ring) ring.style.display = "none";
+    if (err) err.style.display = "block";
+    // One-time self-recovery: a stale service worker/cache can pin broken
+    // assets forever (black/stuck screen). Clear them and reload once.
+    try {
+      if (!sessionStorage.getItem("warraq_boot_recovered")) {
+        sessionStorage.setItem("warraq_boot_recovered", "1");
+        var jobs = [];
+        if ("serviceWorker" in navigator) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function(regs){
+            return Promise.all(regs.map(function(r){ return r.unregister(); }));
+          }));
+        }
+        if (window.caches) {
+          jobs.push(caches.keys().then(function(keys){
+            return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+          }));
+        }
+        Promise.allSettled(jobs).then(function(){ location.reload(); });
+      }
+    } catch (e) {}
   }, 9000);
 </script>
 <div id="root"></div>
@@ -48,10 +67,19 @@
 <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="./app.js?v=20260918-13"></script>
+<script src="./app.js?v=20261219-1"></script>
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+  var __warraqReloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (__warraqReloaded) return;
+    __warraqReloaded = true;
+    location.reload();
+  });
+  window.addEventListener("load", () =>
+    navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
+      .then(reg => reg.update())
+      .catch(() => {}));
 }
 </script>
 </body>
