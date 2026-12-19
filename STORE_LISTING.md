@@ -1,0 +1,33 @@
+# مواد متجر Apple — ورّاق
+
+- الاسم: ورّاق — كتب مستعملة وجامعية (تحقق من التوفر في App Store Connect؛ البديل: Warraq ورّاق)
+- العنوان الفرعي: بيع وشراء الكتب المستعملة
+- الفئة الأساسية: Shopping (تسوق) — الثانوية: Education (تعليم)
+- المعرف: com.turkik69.warraq — الإصدار 1.0
+- بريد الدعم: turki.k69@gmail.com
+- رابط الدعم: https://turkik69.github.io/Warraq/support.html
+- رابط الخصوصية: https://turkik69.github.io/Warraq/privacy.html
+- التصنيف العمري المتوقع: 17+ (محتوى من إنشاء المستخدمين ومحادثات وشراء) — أجب بصدق في الاستبيان
+
+## الوصف العربي
+ورّاق منصة عُمانية لبيع وشراء الكتب المستعملة والجامعية بسهولة وأمان.
+انشر كتابك بالصور والسعر والحالة في دقائق، أو تصفح آلاف الكتب مصنفة حسب الجامعة والكلية والتخصص والمقرر والسنة الدراسية.
+تواصل مع البائع مباشرة داخل التطبيق، احفظ الكتب في رفّك، أضفها إلى السلة، وتابع طلباتك وتقييماتك.
+مجتمع آمن: إبلاغ عن الإعلانات المخالفة وحظر المستخدمين المسيئين ومراجعة إدارية للبلاغات.
+
+## English description
+Warraq is an Omani marketplace for used and university books. List your book with photos, price and condition, browse by university, college, major and course, chat with sellers in-app, save favorites, and manage orders and reviews. Report listings and block abusive users for a safer community.
+
+## الكلمات المفتاحية
+كتب مستعملة,كتب جامعية,بيع كتب,شراء كتب,جامعة السلطان قابوس,مقررات,روايات,عمان,used books,textbooks
+
+## App Privacy (إجابات مقترحة مطابقة للكود)
+- يُجمع ويرتبط بالهوية: الاسم، البريد، رقم الهاتف، المدينة، محتوى المستخدم (إعلانات/صور/محادثات/تقييمات/بلاغات)، سجل الشراء/الطلبات، معرف المستخدم
+- الموقع: يُستخدم لحظيًا لعرض مكاتب التوصيل ولا يُخزَّن — لا يُعلن كبيانات مجمعة ما دام لا يغادر الجهاز إلا لفتح الخريطة؛ راجع عند التعبئة
+- لا تتبع عبر التطبيقات، لا إعلانات، لا بيع بيانات
+
+## ملاحظات المراجعة (Review Notes)
+Warraq is an Arabic RTL marketplace for used/university books in Oman. Browsing listings works without an account; selling, chat, favorites and orders require a free account (email + password, no social login). Demo account: [يُنشأ قبل الإرسال ويُكتب هنا]. User-generated content: every listing has Report and Block actions; admins review reports and can remove listings and restrict accounts. Account deletion is in-app (menu → طلب حذف الحساب) and completes within 30 days. Location is requested only when the user taps to find nearby delivery offices. Purchases of physical books are arranged between buyer and seller; no digital goods are sold, so no In-App Purchase.
+
+## لقطات الشاشة المطلوبة
+6.9" و6.5" آيفون: الرئيسية، تصنيفات الجامعة، تفاصيل إعلان، المحادثة، نشر إعلان، رفّي/طلباتي. تُلتقط من النسخة النهائية.

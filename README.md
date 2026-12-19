@@ -1,3 +1,11 @@
-# Warraq
+# ورّاق — Warraq
 
-Independent repository for the Warraq application.
+منصة عُمانية عربية (RTL) لبيع وشراء الكتب المستعملة والجامعية: إعلانات بصور، تصنيف حسب الجامعة والكلية والمقرر، محادثات، مفضلة وسلة، طلبات وتقييمات، إبلاغ وحظر، ولوحة إدارة للبلاغات والتسويات.
+
+- الويب: https://turkik69.github.io/Warraq/ (يحوّل إلى النطاق المخصص)
+- الخصوصية: https://turkik69.github.io/Warraq/privacy.html
+- الدعم: https://turkik69.github.io/Warraq/support.html — turki.k69@gmail.com
+- التقنية: HTML/CSS/React عبر CDN + Supabase (حسابات، قاعدة بيانات، صور، دوال دفع ثواني)
+- iOS: مشروع Capacitor يُولَّد في CI على macOS — انظر `native/README.md` وقالب `native/ci/native-ios.yml`
+- مواد المتجر وجاهزية مراجعة Apple: `STORE_LISTING.md` و`APPLE_REVIEW_READINESS.md`
+- المعرف المقترح: `com.turkik69.warraq`
