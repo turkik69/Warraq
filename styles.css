@@ -1341,6 +1341,7 @@ body{
     linear-gradient(135deg,var(--forest) 0%,var(--forest-2) 58%,var(--forest-deep) 100%)!important;
 }
 .home-kicker{color:var(--brass-2)!important}
+.home-hero-v3 h1{color:#F8F3E9!important}
 .home-hero-v3 h1 span{color:var(--brass-2)!important}
 .home-stats-v3>div{
   background:rgba(255,253,248,.92)!important;

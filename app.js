@@ -35,8 +35,7 @@ React.createElement("section",{className:"home-hero-v3"},
   ),
   React.createElement("div",{className:"home-hero-art"},
     React.createElement("div",{className:"book-stack book-stack-one"},React.createElement(W,{size:42})),
-    React.createElement("div",{className:"book-stack book-stack-two"},React.createElement(W,{size:34})),
-    React.createElement("div",{className:"hero-roundel"},React.createElement("span",null,"10%"),React.createElement("small",null,"عمولة بعد البيع"))
+    React.createElement("div",{className:"book-stack book-stack-two"},React.createElement(W,{size:34}))
   )
 ),
 React.createElement("section",{className:"home-stats-v3"},
