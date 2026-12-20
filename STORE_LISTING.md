@@ -4,7 +4,7 @@
 - العنوان الفرعي: بيع وشراء الكتب المستعملة
 - الفئة الأساسية: Shopping (تسوق) — الثانوية: Education (تعليم)
 - المعرف: com.turkik69.warraq — الإصدار 1.0
-- بريد الدعم: turki.k69@gmail.com
+- بريد الدعم: support@byyassmin.com
 - رابط الدعم: https://turkik69.github.io/Warraq/support.html
 - رابط الخصوصية: https://turkik69.github.io/Warraq/privacy.html
 - التصنيف العمري المتوقع: 17+ (محتوى من إنشاء المستخدمين ومحادثات وشراء) — أجب بصدق في الاستبيان

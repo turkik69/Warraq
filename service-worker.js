@@ -1,11 +1,11 @@
-const CACHE_NAME = "warraq-shell-v17";
-const RUNTIME_CACHE = "warraq-runtime-v2";
+const CACHE_NAME = "warraq-shell-v18";
+const RUNTIME_CACHE = "warraq-runtime-v3";
 
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=20261219-1",
-  "./styles.css?v=20261219-1",
+  "./app.js?v=20261220-1",
+  "./styles.css?v=20261220-1",
   "./privacy.html",
   "./terms.html"
 ];
