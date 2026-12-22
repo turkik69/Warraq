@@ -1,53 +1,48 @@
-# iOS native build
-# The workflow file must live in .github/workflows/ to run. This template is
-# kept here because the GitHub App integration cannot create workflow files.
-# Activate it by copying this file to .github/workflows/native-ios.yml
-# (see native/README.md).
-#
-# It builds an UNSIGNED .ipa (CODE_SIGNING_ALLOWED=NO) and uploads it as a
-# workflow artifact. It can be side-loaded (AltStore / SideStore / Sideloadly
-# re-sign with a free Apple ID) or later signed for TestFlight/App Store.
-# The app bundles the full static site locally (no server.url), so it works
-# offline; in-app updates fetch a fresh content bundle from GitHub Pages
-# (see src/lib/nativeUpdate.ts).
 name: iOS native build
 
 on:
   workflow_dispatch:
+    inputs:
+      signed:
+        description: 'Signed build (needs Apple secrets)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - 'native/**'
-      - 'public/**'
-      - 'src/**'
+      - 'index.html'
+      - 'app.js'
+      - 'styles.css'
+      - 'assets/**'
+      - 'scripts/build-native.mjs'
       - '.github/workflows/native-ios.yml'
 
 jobs:
   build-ios:
     runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - name: Install web dependencies
-        run: npm ci
-      - name: Build static site
-        env:
-          STATIC_EXPORT: '1'
-        run: npm run build
-      - name: Build native bundle + Capacitor sync
+      - name: Assemble web assets (local bundle, no server.url)
+        run: node scripts/build-native.mjs
+      - name: Install native deps + Capacitor sync
+        working-directory: native
         run: |
-          node scripts/build-native.mjs
-          cd native && npm install --no-audit --no-fund && npx cap sync ios
+          npm install --no-audit --no-fund
+          npx cap sync ios
       - name: Build unsigned IPA
+        if: ${{ !inputs.signed }}
         run: |
           xcodebuild -project native/ios/App/App.xcodeproj -scheme App \
             -configuration Release -sdk iphoneos \
             -derivedDataPath native/ios/build \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            PRODUCT_BUNDLE_IDENTIFIER=com.turkik69.warraq build
+            PRODUCT_BUNDLE_IDENTIFIER=com.turkik69.warraq \
+            INFOPLIST_KEY_CFBundleDisplayName='وراق' build
           mkdir -p Payload
           cp -R native/ios/build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qry Warraq-unsigned.ipa Payload
