@@ -27,7 +27,14 @@ Warraq is an Omani marketplace for used and university books. List your book wit
 - لا تتبع عبر التطبيقات، لا إعلانات، لا بيع بيانات
 
 ## ملاحظات المراجعة (Review Notes)
-Warraq is an Arabic RTL marketplace for used/university books in Oman. Browsing listings works without an account; selling, chat, favorites and orders require a free account (email + password, no social login). Demo account: [يُنشأ قبل الإرسال ويُكتب هنا]. User-generated content: every listing has Report and Block actions; admins review reports and can remove listings and restrict accounts. Account deletion is in-app (menu → طلب حذف الحساب) and completes within 30 days. Location is requested only when the user taps to find nearby delivery offices. Purchases of physical books are arranged between buyer and seller; no digital goods are sold, so no In-App Purchase.
+Warraq is an Arabic RTL marketplace for used/university books in Oman. Browsing listings works without an account; selling, chat, favorites and orders require a free account (email + password, no social login). Demo account: created before submission; credentials are entered in App Store Connect review notes only, never in this repository. User-generated content: every listing has Report and Block actions; admins review reports and can remove listings and restrict accounts. Account deletion is in-app (menu → طلب حذف الحساب) and completes within 30 days; data export is in-app (menu → تصدير بياناتي, JSON). Location is requested only when the user taps to find nearby delivery offices. Purchases of physical books are arranged between buyer and seller; no digital goods are sold, so no In-App Purchase.
 
 ## لقطات الشاشة المطلوبة
 6.9" و6.5" آيفون: الرئيسية، تصنيفات الجامعة، تفاصيل إعلان، المحادثة، نشر إعلان، رفّي/طلباتي. تُلتقط من النسخة النهائية.
+
+## حساب المراجع (يُنشأ قبل الإرسال)
+1. سجّل حسابًا جديدًا من التطبيق ببريد مخصص للمراجعة يستلم رسالة التأكيد، باسم ثلاثي ورقم عُماني صالح الشكل، وأكمل الملف الشخصي (مدينة واهتمامات).
+2. ازرع الحساب: انشر كتابين بصور حقيقية (أمامية/خلفية/جانبية) وسعر وحالة وتصنيف جامعي، وأضف كتابًا من بائع آخر إلى الرف والسلة.
+3. من حساب ثانٍ أرسل رسالة محادثة عن أحد الكتابين حتى يجد المراجع محادثة جاهزة، واترك تقييمًا إن أمكن عبر طلب مكتمل.
+4. اكتب بريد الحساب وكلمة مروره في App Store Connect ← App Review Information فقط. لا تكتب كلمة المرور في هذا المستودع العام أبدًا.
+5. قبل الإرسال: سجّل دخولًا بالحساب نفسه وتأكد أن الإعلانات والمحادثة والرف ظاهرة، وأن «تصدير بياناتي» و«طلب حذف الحساب» في القائمة.

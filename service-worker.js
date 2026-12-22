@@ -1,32 +1,26 @@
-const CACHE_NAME = "warraq-shell-v18";
-const RUNTIME_CACHE = "warraq-runtime-v3";
+const CACHE_NAME = "warraq-shell-v19";
 
+// All runtime libraries and fonts are bundled locally under ./vendor so the
+// app boots with no network on first launch (native shell and PWA alike).
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=20261220-1",
-  "./styles.css?v=20261220-1",
+  "./app.js?v=20261222-1",
+  "./styles.css?v=20261222-1",
+  "./vendor/tailwind.js",
+  "./vendor/react.production.min.js",
+  "./vendor/react-dom.production.min.js",
+  "./vendor/supabase.min.js",
+  "./vendor/fonts.css",
   "./privacy.html",
-  "./terms.html"
-];
-
-const RUNTIME_ASSETS = [
-  "https://cdn.tailwindcss.com",
-  "https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js",
-  "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js",
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+  "./terms.html",
+  "./support.html"
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const shell = await caches.open(CACHE_NAME);
-    await shell.addAll(APP_SHELL);
-
-    const runtime = await caches.open(RUNTIME_CACHE);
-    await Promise.allSettled(
-      RUNTIME_ASSETS.map(url => runtime.add(new Request(url, { mode: "cors" })))
-    );
-  })());
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL))
+  );
   self.skipWaiting();
 });
 
@@ -35,7 +29,7 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => ![CACHE_NAME, RUNTIME_CACHE].includes(key))
+          .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       )
     )
@@ -48,9 +42,9 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(event.request.url);
   const isSameOrigin = url.origin === self.location.origin;
-  const isRuntimeAsset = RUNTIME_ASSETS.includes(event.request.url);
+  if (!isSameOrigin) return;
 
-  if (event.request.mode === "navigate" && isSameOrigin) {
+  if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
         .then(response => {
@@ -62,26 +56,6 @@ self.addEventListener("fetch", event => {
     );
     return;
   }
-
-  if (isRuntimeAsset) {
-    event.respondWith(
-      caches.match(event.request).then(cached => {
-        const network = fetch(event.request)
-          .then(response => {
-            if (response && response.ok) {
-              const copy = response.clone();
-              caches.open(RUNTIME_CACHE).then(cache => cache.put(event.request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached);
-        return cached || network;
-      })
-    );
-    return;
-  }
-
-  if (!isSameOrigin) return;
 
   const isAppAsset = /\/(app\.js|styles\.css|index\.html)$/.test(url.pathname);
   if (isAppAsset) {
@@ -100,6 +74,8 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Bundled vendor assets and static pages: cache-first, they are versioned
+  // with the shell cache above.
   event.respondWith(
     caches.match(event.request).then(cached => {
       if (cached) return cached;
