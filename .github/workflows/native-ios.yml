@@ -1,53 +1,49 @@
 name: iOS native build
-
 on:
   workflow_dispatch:
     inputs:
       signed:
-        description: 'Signed build (needs Apple secrets)'
+        description: "Signed App Store build (needs Apple secrets)"
         type: boolean
         default: false
   push:
-    branches: [main]
-    paths:
-      - 'native/**'
-      - 'index.html'
-      - 'app.js'
-      - 'styles.css'
-      - 'assets/**'
-      - 'scripts/build-native.mjs'
-      - '.github/workflows/native-ios.yml'
-
+    paths: ["index.html", "app.js", "styles.css", "vendor/**", "native/ci/native-ios.yml"]
 jobs:
-  build-ios:
+  build-unsigned:
+    if: ${{ !inputs.signed }}
     runs-on: macos-26
-    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Assemble web assets (local bundle, no server.url)
-        run: node scripts/build-native.mjs
-      - name: Install native deps + Capacitor sync
-        working-directory: native
+        with: { node-version: 22 }
+      - name: Assemble web assets and Capacitor iOS project
         run: |
-          npm install --no-audit --no-fund
+          mkdir -p www native-build && cp index.html app.js styles.css privacy.html terms.html support.html service-worker.js www/ && cp -r vendor www/
+          cd native-build
+          npm init -y >/dev/null
+          npm install @capacitor/core@^8 @capacitor/cli@^8 @capacitor/ios@^8
+          npx cap init Warraq com.turkik69.warraq --web-dir=../www
+          npx cap add ios
           npx cap sync ios
-      - name: Build unsigned IPA
-        if: ${{ !inputs.signed }}
+      - name: Arabic permission descriptions
         run: |
-          xcodebuild -project native/ios/App/App.xcodeproj -scheme App \
-            -configuration Release -sdk iphoneos \
-            -derivedDataPath native/ios/build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            PRODUCT_BUNDLE_IDENTIFIER=com.turkik69.warraq \
-            INFOPLIST_KEY_CFBundleDisplayName='وراق' build
-          mkdir -p Payload
-          cp -R native/ios/build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qry Warraq-unsigned.ipa Payload
+          PLIST=native-build/ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string ورّاق يستخدم صورك لنشر صور الكتب في إعلاناتك" "$PLIST" || /usr/libexec/PlistBuddy -c "Set :NSPhotoLibraryUsageDescription ورّاق يستخدم صورك لنشر صور الكتب في إعلاناتك" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string ورّاق يستخدم الكاميرا لتصوير الكتب التي تنشرها" "$PLIST" || /usr/libexec/PlistBuddy -c "Set :NSCameraUsageDescription ورّاق يستخدم الكاميرا لتصوير الكتب التي تنشرها" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Add :NSLocationWhenInUseUsageDescription string ورّاق يستخدم موقعك لعرض أقرب مكاتب التوصيل إليك" "$PLIST" || /usr/libexec/PlistBuddy -c "Set :NSLocationWhenInUseUsageDescription ورّاق يستخدم موقعك لعرض أقرب مكاتب التوصيل إليك" "$PLIST"
+      - name: Build unsigned simulator app
+        run: |
+          cd native-build/ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee build.log
       - uses: actions/upload-artifact@v4
         with:
-          name: Warraq-unsigned-ipa
-          path: Warraq-unsigned.ipa
-          retention-days: 30
+          name: warraq-ios-simulator-app
+          path: native-build/ios/App/build/Build/Products/Release-iphonesimulator/App.app
+  build-signed:
+    if: ${{ inputs.signed }}
+    runs-on: macos-26
+    steps:
+      - run: |
+          echo "Signed build requires Apple Developer certificate + provisioning profile in GitHub Secrets."
+          echo "See native/README.md. Failing clearly until secrets exist."
+          exit 1
