@@ -1,12 +1,12 @@
-const CACHE_NAME = "warraq-shell-v25";
+const CACHE_NAME = "warraq-shell-v26";
 
 // All runtime libraries and fonts are bundled locally under ./vendor so the
 // app boots with no network on first launch (native shell and PWA alike).
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=20261223-6",
-  "./styles.css?v=20261223-6",
+  "./app.js?v=20261223-7",
+  "./styles.css?v=20261223-7",
   "./vendor/tailwind.js",
   "./vendor/react.production.min.js",
   "./vendor/react-dom.production.min.js",

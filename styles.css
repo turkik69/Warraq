@@ -2462,7 +2462,15 @@ body{color:var(--ink)!important;background:var(--bg)!important;font-family:'IBM 
    chained overscroll moved the visual viewport and the fixed chat layer
    followed it in the opposite direction of the finger. */
 html:has(body.warraq-chat-open),body.warraq-chat-open{overflow:hidden;overscroll-behavior:none}
-.warraq-chat-view{position:fixed;top:var(--warraq-vvtop,0px);left:0;right:0;width:min(100%,34rem);margin-inline:auto;height:var(--warraq-vvh,100dvh);z-index:45;display:flex;flex-direction:column;background:#0b2019;padding-top:env(safe-area-inset-top);box-shadow:0 0 60px rgba(0,0,0,.5);touch-action:none}
+/* Anchor to the BOTTOM of the layout viewport, height = visual viewport.
+   When the iOS keyboard opens, the layout viewport keeps its full height,
+   the visual viewport shrinks, and iOS pans it down by the keyboard height
+   to reveal the focused input. A bottom-anchored layer of visual-viewport
+   height therefore lands exactly above the keyboard after that pan, with
+   the seller header at the top of the visible area. Anchoring to the top
+   (top:vv.offsetTop) double-compensated/missed the pan and threw the
+   composer to the top of the screen with a huge gap above the keyboard. */
+.warraq-chat-view{position:fixed;bottom:0;left:0;right:0;width:min(100%,34rem);margin-inline:auto;height:min(var(--warraq-vvh,100dvh),100dvh);z-index:45;display:flex;flex-direction:column;background:#0b2019;padding-top:env(safe-area-inset-top);box-shadow:0 0 60px rgba(0,0,0,.5);touch-action:none}
 .warraq-chat-header{flex:none}
 .warraq-chat-composer,.warraq-chat-view .pending-mention{touch-action:auto}
 /* Plain block scroller (not a flex column): iOS flex-column overflow with a
@@ -2473,5 +2481,8 @@ html:has(body.warraq-chat-open),body.warraq-chat-open{overflow:hidden;overscroll
 .warraq-chat-inner>*{flex:none}
 .warraq-chat-view .pending-mention{flex:none}
 .warraq-chat-composer{flex:none;background:#0e2a20!important;border-top:1px solid rgba(217,169,79,.22)!important;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+/* Keyboard open: the home-indicator safe area is covered by the keyboard,
+   so drop it or the composer floats above the keyboard with a dead gap. */
+html.warraq-kb-open .warraq-chat-composer{padding-bottom:12px!important}
 .warraq-chat-input{font-size:16px!important;color:#f3ead8;background:#14382c!important}
 .warraq-chat-input::placeholder{color:#b9c8bc}
