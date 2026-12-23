@@ -1,12 +1,12 @@
-const CACHE_NAME = "warraq-shell-v20";
+const CACHE_NAME = "warraq-shell-v21";
 
 // All runtime libraries and fonts are bundled locally under ./vendor so the
 // app boots with no network on first launch (native shell and PWA alike).
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./app.js?v=20261223-1",
-  "./styles.css?v=20261223-1",
+  "./app.js?v=20261223-2",
+  "./styles.css?v=20261223-2",
   "./vendor/tailwind.js",
   "./vendor/react.production.min.js",
   "./vendor/react-dom.production.min.js",
@@ -46,7 +46,7 @@ self.addEventListener("fetch", event => {
 
   if (event.request.mode === "navigate") {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-store" })
         .then(response => {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
@@ -61,7 +61,7 @@ self.addEventListener("fetch", event => {
   if (isAppAsset) {
     // Network-first: a stale cached copy must never pin a broken app.
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: "no-store" })
         .then(response => {
           if (response.ok) {
             const copy = response.clone();
