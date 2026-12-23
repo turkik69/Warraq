@@ -2458,11 +2458,19 @@ body{color:var(--ink)!important;background:var(--bg)!important;font-family:'IBM 
 .pending-mention-close{flex:none;width:30px;height:30px;border-radius:999px;border:1px solid rgba(217,169,79,.35);background:transparent;color:#b9c8bc;font-size:18px;line-height:1;cursor:pointer}
 
 /* chat as a real messaging screen: full-viewport layer, composer always visible */
-body.warraq-chat-open{overflow:hidden}
-.warraq-chat-view{position:fixed;top:var(--warraq-vvtop,0px);left:0;right:0;width:min(100%,34rem);margin-inline:auto;height:var(--warraq-vvh,100dvh);z-index:45;display:flex;flex-direction:column;background:#0b2019;padding-top:env(safe-area-inset-top);box-shadow:0 0 60px rgba(0,0,0,.5)}
+/* Lock the page behind the chat so a swipe can never chain-scroll it:
+   chained overscroll moved the visual viewport and the fixed chat layer
+   followed it in the opposite direction of the finger. */
+html:has(body.warraq-chat-open),body.warraq-chat-open{overflow:hidden;overscroll-behavior:none}
+.warraq-chat-view{position:fixed;top:var(--warraq-vvtop,0px);left:0;right:0;width:min(100%,34rem);margin-inline:auto;height:var(--warraq-vvh,100dvh);z-index:45;display:flex;flex-direction:column;background:#0b2019;padding-top:env(safe-area-inset-top);box-shadow:0 0 60px rgba(0,0,0,.5);touch-action:none}
 .warraq-chat-header{flex:none}
-.warraq-chat-messages{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.warraq-chat-spacer{flex:1 1 auto;min-height:0}
+.warraq-chat-composer,.warraq-chat-view .pending-mention{touch-action:auto}
+/* Plain block scroller (not a flex column): iOS flex-column overflow with a
+   spacer scrolls/jumps unnaturally. The inner wrapper anchors short chats
+   to the composer; long chats scroll in the natural direction. */
+.warraq-chat-messages{flex:1 1 auto;min-height:0;display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scroll-behavior:auto;scrollbar-gutter:stable}
+.warraq-chat-inner{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box}
+.warraq-chat-inner>*{flex:none}
 .warraq-chat-view .pending-mention{flex:none}
 .warraq-chat-composer{flex:none;background:#0e2a20!important;border-top:1px solid rgba(217,169,79,.22)!important;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
 .warraq-chat-input{font-size:16px!important;color:#f3ead8;background:#14382c!important}
