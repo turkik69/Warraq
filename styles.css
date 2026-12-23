@@ -2200,3 +2200,246 @@ html, body, #root, .warraq-app{
     max-width:72%;
   }
 }
+
+/* =========================================================
+   Warraq Theme — «مكتبة ليلية» (approved preview option-1)
+   Exact tokens/sizes from waraq-theme-proposals/preview-source.html
+   Applied to every screen. Revert = remove this layer + app.js theme edits.
+   ========================================================= */
+:root{
+  --bg:#0b2019;--bg2:#103026;--card:#14382c;--card2:#1a4436;
+  --ink:#f3ead8;--muted:#b9c8bc;--accent:#d9a94f;--accent2:#f0d08a;
+  --line:rgba(217,169,79,.28);--nav:#0e2a20;
+  --hero:linear-gradient(150deg,#174233,#0b2019 70%);
+  --shadow:0 14px 34px rgba(0,0,0,.45);--radius:22px;
+  --forest:#174233;--forest-2:#14382c;--forest-deep:#0b2019;
+  --brass:#d9a94f;--brass-2:#f0d08a;--brass-light:#f0d08a;
+  --paper:#0b2019;--paper-2:#103026;--paper-3:#14382c;--paper-deep:#1a4436;
+  --clay:#e08a76;--ember:#e08a76;--sage:#9fc3ae;
+  --line-gold:rgba(217,169,79,.28);
+  --shadow-xs:var(--shadow);--shadow-sm:var(--shadow);--shadow-md:var(--shadow);--shadow-lg:var(--shadow);
+}
+html{background:var(--bg)!important;color-scheme:dark}
+html,body,#root{background:var(--bg)!important}
+body{color:var(--ink)!important;background:var(--bg)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important}
+.warraq-app{background:var(--bg)!important;color:var(--ink)!important;font-family:'IBM Plex Sans Arabic',sans-serif!important}
+.paper-texture{background:var(--bg)!important}
+.warraq-app h1,.warraq-app h2,.warraq-app h3,.warraq-app h4{color:var(--ink)!important}
+.warraq-app p{color:var(--muted)}
+.disp{font-family:'IBM Plex Sans Arabic',sans-serif!important}
+.lit{font-family:'Amiri',serif!important}
+.section-eyebrow{color:var(--accent)!important;font-size:13px!important;font-weight:700!important}
+.shadow-paper,.shadow-paper-lg{box-shadow:var(--shadow)!important}
+.shadow-inset-brass{box-shadow:0 0 0 3px rgba(217,169,79,.18),inset 0 0 0 1px var(--line)!important}
+
+/* surfaces everywhere */
+.warraq-app .bg-white,.warraq-app .bg-white\/50{
+  background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important;box-shadow:var(--shadow)!important}
+.warraq-app .border,.warraq-app .border-2,.warraq-app .border-b,.warraq-app .border-t,.warraq-app .border-dashed{border-color:var(--line)!important}
+.warraq-app input,.warraq-app textarea,.warraq-app select{
+  background:var(--bg2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;
+  border-radius:16px!important;font-size:16px!important;box-shadow:none!important}
+.warraq-app input::placeholder,.warraq-app textarea::placeholder{color:var(--muted)!important}
+.warraq-app input:focus,.warraq-app textarea:focus,.warraq-app select:focus{outline:2px solid rgba(217,169,79,.45)!important;outline-offset:1px}
+.warraq-app label{color:var(--ink)}
+.warraq-app a{color:var(--accent)}
+.skeleton{background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%)!important;background-size:480px 100%!important}
+
+/* header = preview */
+.warraq-header{background:var(--bg)!important;border-bottom:0!important;box-shadow:none!important;padding-top:max(env(safe-area-inset-top),8px)!important}
+.warraq-header .warraq-container{padding:8px 18px!important}
+.brand-mark{width:46px!important;height:46px!important;border-radius:15px!important;
+  background:linear-gradient(145deg,var(--accent),var(--accent2))!important;box-shadow:var(--shadow)!important}
+.brand-mark svg{width:26px;height:26px}
+.brand-text{font-family:'Amiri',serif;font-size:27px;font-weight:700;line-height:1;color:var(--ink);text-align:right}
+.brand-text small{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px}
+.header-icon-btn{width:44px!important;height:44px!important;border-radius:14px!important;
+  background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.header-icon-btn svg{width:22px;height:22px}
+.login-pill{padding:11px 18px!important;font-size:14.5px!important;border-radius:999px!important;box-shadow:var(--shadow)!important}
+
+/* home = preview */
+.home-v3{padding:4px 18px 110px!important}
+.home-hero-v3{background:var(--hero)!important;border:1px solid var(--line)!important;border-radius:28px!important;
+  padding:16px 20px 15px!important;box-shadow:var(--shadow)!important;min-height:0!important;display:block!important}
+.home-hero-v3::before{content:"";position:absolute;inset:auto -60px -90px auto;width:220px;height:220px;border-radius:50%;
+  border:34px solid rgba(255,255,255,.07)!important;box-shadow:none!important}
+.home-hero-art{display:none!important}
+.home-kicker{color:var(--accent)!important;font-size:13px!important;font-weight:700!important;margin-bottom:0!important}
+.home-hero-v3 h1{font-size:30px!important;line-height:1.35!important;margin:6px 0 8px!important;color:var(--ink)!important}
+.home-hero-v3 h1 span{color:var(--ink)!important}
+.home-hero-v3 p{font-size:15.5px!important;line-height:1.75!important;color:var(--muted)!important;max-width:330px;margin:0!important}
+.home-hero-actions{display:flex;gap:10px;margin-top:12px!important;position:relative;z-index:1}
+.home-primary-cta,.home-secondary-cta{flex:1;border-radius:16px!important;padding:14px!important;font-size:16px!important;font-weight:700!important;min-height:0!important}
+.home-primary-cta{background:linear-gradient(145deg,var(--accent),var(--accent2))!important;color:#241a05!important;border:0!important;box-shadow:var(--shadow)!important}
+.home-secondary-cta{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.home-stats-v3{display:none!important}
+.home-search-section{margin:12px 0 0!important}
+.home-search-section .section-title-row{display:none!important}
+.home-search-v3{margin-top:0;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:18px!important;
+  padding:12px 16px!important;height:auto!important;box-shadow:var(--shadow)!important;gap:10px!important}
+.home-search-icon{color:var(--accent)!important;width:22px;height:22px}
+.home-search-v3 input{font-size:15.5px!important;color:var(--ink)!important;background:transparent!important;border:0!important}
+.home-filter-btn{background:var(--card2)!important;color:var(--accent)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.search-clear-btn{background:var(--card2)!important;color:var(--muted)!important}
+.section-title-row{display:flex;align-items:baseline;justify-content:space-between;margin:15px 2px 9px!important}
+.section-title-row h2{font-family:'Amiri',serif!important;font-size:24px!important;color:var(--ink)!important;margin:0!important}
+.section-title-row .section-eyebrow{display:none!important}
+.books-count-v3{background:transparent!important;color:var(--accent)!important;font-size:13px!important;font-weight:700!important;padding:0!important}
+.home-categories-v3{margin:0!important}
+.category-grid-v3{display:grid;grid-template-columns:repeat(4,1fr)!important;gap:10px!important}
+.category-card-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;
+  padding:10px 4px 8px!important;text-align:center;box-shadow:var(--shadow)!important;min-height:0!important;gap:0!important}
+.category-icon-v3{width:44px!important;height:44px!important;margin:0 auto 5px!important;border-radius:17px!important;
+  display:grid!important;place-items:center;background:linear-gradient(150deg,var(--card2),var(--bg2))!important;border:1px solid var(--line)!important}
+.category-icon-v3 svg{width:29px;height:29px}
+.category-card-v3>span:last-child{font-size:13.5px!important;font-weight:700!important;color:var(--ink)!important;line-height:1.4}
+.home-books-section{margin:0!important}
+.books-grid-v3{display:grid;grid-template-columns:1fr 1fr!important;gap:12px!important}
+.book-card-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;
+  overflow:hidden;box-shadow:var(--shadow)!important;display:block!important;min-height:0!important;text-align:right}
+.book-cover-v3{height:104px!important;min-height:104px!important;background-color:var(--card2)!important;position:relative}
+.condition-pill-v3{position:absolute;top:9px;inset-inline-start:9px;right:auto;background:rgba(0,0,0,.55)!important;color:#fff!important;
+  font-size:11.5px!important;font-weight:700!important;padding:4px 10px!important;border-radius:999px;backdrop-filter:blur(4px)}
+.book-heart-v3{position:absolute;top:8px;inset-inline-end:8px;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2}
+.book-heart-v3 svg{width:17px;height:17px;stroke:#c0392b;fill:none;stroke-width:2}
+.book-heart-v3.is-fav svg{fill:#c0392b}
+.book-info-v3{padding:12px 13px 13px!important;display:block!important}
+.book-card-topline{margin-bottom:0!important}
+.book-category-v3{font-size:11.5px!important;color:var(--accent)!important;font-weight:700!important}
+.own-listing-v3{background:var(--card2)!important;color:var(--accent2)!important}
+.book-info-v3 h3{font-size:16.5px!important;line-height:1.45!important;margin:3px 0 2px!important;color:var(--ink)!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-info-v3 p{font-size:12.5px!important;color:var(--muted)!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.book-card-footer-v3{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.book-card-footer-v3 strong{font-size:18px!important;color:var(--accent)!important}
+.book-card-footer-v3 strong small{font-size:12px!important;color:var(--accent)!important}
+.book-open-v3{font-size:12px!important;color:var(--muted)!important}
+.home-empty-v3{background:var(--card)!important;border:1px dashed var(--line)!important;border-radius:var(--radius)!important;color:var(--muted)!important;box-shadow:var(--shadow)}
+.home-empty-v3 h3{color:var(--ink)!important}
+.home-unis-v3{margin-bottom:8px}
+.unis-row-v3{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.unis-row-v3::-webkit-scrollbar{display:none}
+.uni-chip-v3{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 15px;
+  font-size:13.5px;font-weight:600;color:var(--ink);display:flex;gap:7px;align-items:center;box-shadow:var(--shadow)}
+.uni-chip-v3 svg{width:17px;height:17px;color:var(--accent)}
+
+/* bottom nav = preview */
+.warraq-bottomnav-shell>div{max-width:440px!important;padding-inline:16px!important}
+.warraq-bottomnav{background:var(--nav)!important;border:1px solid var(--line)!important;border-radius:26px!important;
+  box-shadow:var(--shadow)!important;padding:10px 8px calc(10px + env(safe-area-inset-bottom))!important;align-items:flex-end!important}
+.warraq-bottomnav .nav-item{flex:1;text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;
+  background:transparent!important;padding:0!important;gap:3px!important;min-width:0!important}
+.warraq-bottomnav .nav-item svg{width:26px;height:26px;margin:0 auto}
+.warraq-bottomnav .nav-item span{font-size:12.5px!important}
+.nav-plus{width:52px;height:52px;margin:-26px auto 2px;border-radius:18px;
+  background:linear-gradient(145deg,var(--accent),var(--accent2));display:grid;place-items:center;
+  box-shadow:var(--shadow);color:#241a05;font-size:28px;font-weight:300;line-height:1}
+
+/* every other screen */
+.content-view,.auth-view,.listing-view,.admin-view,.seller-v3,.cart-v3,.messages-v3,.orders-v3,.notifications-v3,.listings-v3{color:var(--ink)}
+.content-view>h1,.auth-view h1,.listing-view h1,.seller-v3>h1,.cart-v3>h1,.messages-v3>h1,.orders-v3>h1,.notifications-v3 h1,.listings-v3>h1{
+  font-family:'Amiri',serif!important;font-size:28px!important;color:var(--ink)!important}
+.content-view .bg-white,.listing-view .bg-white,.auth-view>.bg-white,.cart-v3 .bg-white,.orders-v3 .bg-white,
+.messages-v3 .bg-white,.listings-v3 .bg-white,.seller-v3>div.rounded-2xl,.admin-view .bg-white{
+  background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)!important}
+.auth-card-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:var(--shadow)!important;overflow:hidden}
+.auth-visual-v3{background:var(--hero)!important;color:var(--ink)!important}
+.auth-form-v3{background:var(--card)!important}
+.auth-heading-v3 h1{color:var(--ink)!important}
+.auth-heading-v3 p,.auth-visual-v3 p{color:var(--muted)!important}
+.auth-submit-v3{background:linear-gradient(145deg,var(--accent),var(--accent2))!important;color:#241a05!important;border-radius:16px!important;box-shadow:var(--shadow)!important}
+.auth-forgot-v3{color:var(--accent)!important}
+.auth-switch-v3{color:var(--muted)!important}
+.auth-switch-v3 button{color:var(--accent)!important}
+.field-v3,.field-shell-v3{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:16px!important;color:var(--ink)!important}
+.academic-hero-v3,.favorites-hero-v3{background:var(--hero)!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:var(--shadow)!important;color:var(--ink)!important}
+.academic-hero-v3 h1,.favorites-hero-v3 h1{color:var(--ink)!important}
+.academic-hero-v3 p,.favorites-hero-v3 p{color:var(--muted)!important}
+.academic-book-card-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)!important}
+.academic-book-info-v3 h3{color:var(--ink)!important;font-size:16.5px!important}
+.academic-book-info-v3 p{color:var(--muted)!important;font-size:12.5px!important}
+.academic-meta-v3 strong{color:var(--accent)!important;font-size:18px!important}
+.course-tag-v3{background:var(--card2)!important;color:var(--accent)!important}
+.select-shell-v3 select{background:var(--bg2)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:16px!important}
+.year-chips-v3 button{background:var(--card)!important;color:var(--muted)!important;border:1px solid var(--line)!important}
+.year-chips-v3 button.active{background:linear-gradient(145deg,var(--accent),var(--accent2))!important;color:#241a05!important;border-color:transparent!important}
+.academic-search-btn-v3{background:linear-gradient(145deg,var(--accent),var(--accent2))!important;color:#241a05!important;border-radius:16px!important;box-shadow:var(--shadow)!important}
+.academic-empty-v3,.academic-placeholder-v3{background:var(--card)!important;border:1px dashed var(--line)!important;color:var(--muted)!important;border-radius:var(--radius)!important}
+.academic-empty-v3 h3{color:var(--ink)!important}
+.favorites-count-v3{background:var(--card2)!important;border:1px solid var(--line)}
+.favorites-count-v3 strong{color:var(--accent)!important}
+.book-sheet-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)}
+.book-sheet-head-v3{background:var(--bg2)!important;border-bottom:1px dashed var(--line)!important}
+.book-sheet-head-v3 span{color:var(--ink)!important}
+.book-sheet-grid-v3>div{border-bottom:1px dashed var(--line)!important}
+.book-sheet-grid-v3 span{color:var(--muted)!important}
+.book-sheet-grid-v3 strong{color:var(--ink)!important}
+.academic-note-v3{background:var(--bg2)!important;color:var(--accent)!important}
+.my-paper-card-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)}
+.listing-gallery-v6,.listing-main-image-v6{border-radius:28px!important}
+.listing-main-image-v6{background:var(--card2)!important;border:1px solid var(--line);box-shadow:var(--shadow)}
+.listing-angle-card-v6{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--muted)!important;border-radius:18px!important}
+.listing-angle-card-v6.is-active{border-color:var(--accent)!important;color:var(--accent)!important}
+.chat-scroll::-webkit-scrollbar-thumb{background:rgba(217,169,79,.4)!important}
+.admin-view>div:first-child{background:var(--hero)!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:var(--shadow)}
+.seller-v3 h1::before{background:linear-gradient(145deg,var(--accent),var(--accent2))!important;color:#241a05!important}
+.seller-v3 button[class*="border-2"]{background:var(--card)!important;color:var(--ink)!important}
+.notifications-v3 .rounded-2xl::after{background:linear-gradient(135deg,rgba(217,169,79,.16) 50%,transparent 51%)!important}
+.cart-v3>div[class*="text-center"],.listings-v3>div[class*="text-center"],.orders-v3>div[class*="text-center"],.messages-v3>div[class*="text-center"]{
+  background:var(--card)!important;border:1px dashed var(--line)!important;border-radius:var(--radius)!important}
+@media (min-width:768px){
+  .books-grid-v3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+  .book-cover-v3{height:150px!important;min-height:150px!important}
+  .category-grid-v3{grid-template-columns:repeat(4,1fr)!important}
+  .home-hero-v3{padding:28px 34px!important}
+  .home-hero-v3 h1{font-size:38px!important}
+}
+@media (display-mode:standalone){
+  html,body,#root,.warraq-app{background:var(--bg)!important}
+  .warraq-header{background:var(--bg)!important;box-shadow:none!important}
+}
+/* preview-match fixes */
+.login-pill{white-space:nowrap}
+.brand-text small{white-space:nowrap}
+@media (max-width:767px){
+  .brand-text{font-size:24px}
+  .brand-text small{font-size:10px}
+  .brand-mark{width:46px!important;height:46px!important}
+  .header-icon-btn{width:40px!important;height:40px!important;flex:none}
+  .login-pill{padding:10px 14px!important;font-size:13.5px!important}
+  .warraq-header .warraq-container{gap:6px}
+}
+.home-filter-btn{flex:none;width:42px;height:42px}
+.warraq-bottomnav .nav-item{border:0!important;box-shadow:none!important;background:transparent!important}
+/* preview-match fixes 2 */
+.home-search-v3 input{min-width:0!important}
+.warraq-bottomnav .nav-item[style*="background"]{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.category-card-v3>span:last-child{font-size:12.5px!important;white-space:nowrap}
+.field-shell-v3 label,.field-v3 label,.auth-fields-v3 label{color:var(--muted)!important}
+.field-shell-v3 input,.field-shell-v3 select,.field-shell-v3 textarea{background:transparent!important;border:0!important;box-shadow:none!important}
+.listing-angle-card-v6{color:var(--muted)!important}
+.listing-angle-card-v6.is-active{color:var(--accent)!important}
+.warraq-app .text-white{color:var(--ink)!important}
+.home-primary-cta,.auth-submit-v3,.login-pill,.academic-search-btn-v3{color:#241a05!important}
+/* all-pages sweep: academic filter + menu */
+.academic-filter-card-v3{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:28px!important;box-shadow:var(--shadow)!important;color:var(--ink)!important}
+.academic-step-v3{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:18px!important;color:var(--ink)!important}
+.academic-step-v3.done{background:var(--card2)!important}
+.academic-step-v3 strong{color:var(--ink)!important}
+.academic-step-v3 small{color:var(--muted)!important}
+.step-num-v3{background:var(--card2)!important;color:var(--accent)!important;border:1px solid var(--line)}
+.academic-step-v3.done .step-num-v3{background:linear-gradient(145deg,var(--accent),var(--accent2))!important;color:#241a05!important}
+.academic-benefits-v3 span{background:rgba(20,56,44,.85)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.menu-pop{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:22px!important;box-shadow:var(--shadow)!important;color:var(--ink)!important}
+.menu-pop>button{border-bottom:1px solid rgba(217,169,79,.14)!important;color:var(--ink)!important;background:transparent!important}
+.menu-item-v5{background:transparent!important;color:var(--ink)!important}
+.menu-item-v5:hover{background:var(--card2)!important}
+.menu-icon-v5{background:var(--card2)!important;border:1px solid var(--line)!important;color:var(--accent)!important}
+.menu-label-v5{color:var(--ink)!important;font-size:13.5px!important}
+.select-shell-v3{background:var(--bg2)!important;border:1px solid var(--line)!important;border-radius:16px!important}
+.academic-form-grid-v3 label,.academic-year-wrap-v3>label{color:var(--muted)!important}
+/* beat legacy light-card gradients on every page */
+.warraq-app .bg-white.rounded-2xl,.warraq-app .bg-white.rounded-3xl,.warraq-app .menu-pop.bg-white{
+  background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;color:var(--ink)!important}
