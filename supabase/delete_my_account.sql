@@ -1,0 +1,59 @@
+-- ورّاق — حذف فوري للحساب من داخل التطبيق (مسودة جاهزة للمراجعة، لا تُشغَّل كما هي)
+--
+-- لماذا هذا الملف؟ عميل التطبيق يعمل بمفتاح anon ولا يستطيع حذف مستخدم
+-- auth.users ولا تجاوز RLS لحذف كل بياناته. الحذف الفوري الآمن يحتاج
+-- دالة SECURITY DEFINER على الخادم (هذا الملف) أو Edge Function بمفتاح
+-- service_role. حتى تُفعَّل إحداهما يبقى المسار الحالي: طلب داخل التطبيق
+-- (account_deletion_requests) + صفحة delete-account.html، والحذف خلال
+-- 30 يومًا كحد أقصى — وهو مسار طلب مقبول في Google Play ما دام الحذف
+-- الفعلي يتم ويُوثَّق.
+--
+-- ⚠️ تحذير مشروع مشترك: ورّاق على نفس مشروع Supabase الخاص بـ EZPA
+-- (eooytvurkabmiooknbgk). إن كان نفس auth.users / profiles يخدم التطبيقين،
+-- فحذف مستخدم auth هنا يقتل حساب EZPA أيضًا. قبل التشغيل:
+--   1) افحص مخطط الجداول والمفاتيح الخارجية (FK) وسياسات RLS فعليًا.
+--   2) قرر: حذف بيانات ورّاق فقط مع إبقاء auth (وجهّل profile)، أم حذف
+--      auth كاملًا إن ثبت أن الحساب خاص بورّاق وحده.
+--   3) جرّب على حساب اختبار يُنشأ ويُحذف في نفس الجلسة، لا على بيانات حقيقية.
+--   4) راجع سياسة الاحتفاظ: الطلبات/النزاعات المفتوحة تُجهَّل لا تُحذف
+--      حتى تنتهي، وفق delete-account.html وسياسة الخصوصية.
+
+-- create or replace function public.warraq_delete_my_account()
+-- returns void
+-- language plpgsql
+-- security definer
+-- set search_path = public
+-- as $$
+-- declare
+--   uid uuid := auth.uid();
+-- begin
+--   if uid is null then
+--     raise exception 'not authenticated';
+--   end if;
+--   -- صور الكتب من التخزين (مسارها يبدأ بمعرف المستخدم)
+--   delete from storage.objects
+--    where bucket_id = 'book-images' and name like uid::text || '/%';
+--   -- بيانات ورّاق الخاصة بالمستخدم
+--   delete from public.favorites   where user_id = uid;
+--   delete from public.cart_items  where user_id = uid;
+--   delete from public.notifications where user_id = uid;
+--   delete from public.blocked_users where blocker_id = uid or blocked_id = uid;
+--   delete from public.books       where seller_id = uid;
+--   delete from public.messages    where sender_id = uid or receiver_id = uid;
+--   delete from public.reviews     where reviewer_id = uid or reviewee_id = uid;
+--   -- الطلبات: تجهيل بدل الحذف الفوري لسجلات المعاملات
+--   -- update public.orders set buyer_id = null where buyer_id = uid;   -- إن سمح المخطط
+--   -- update public.orders set seller_id = null where seller_id = uid; -- إن سمح المخطط
+--   delete from public.account_deletion_requests where user_id = uid;
+--   -- الملف الشخصي: احذفه إن كان خاصًا بورّاق، أو جهّله إن كان مشتركًا
+--   -- delete from public.profiles where id = uid;
+--   -- أخيرًا وفقط إن ثبت أن الحساب خاص بورّاق وحده:
+--   -- delete from auth.users where id = uid;
+-- end;
+-- $$;
+-- revoke all on function public.warraq_delete_my_account() from public, anon;
+-- grant execute on function public.warraq_delete_my_account() to authenticated;
+
+-- بعد تفعيل الدالة واختبارها، يُستبدل في app.js مسار requestAccountDeletion
+-- باستدعاء supabase.rpc('warraq_delete_my_account') مع تأكيد صريح من
+-- المستخدم، ويبقى مسار الطلب احتياطيًا عند فشل الاستدعاء.
